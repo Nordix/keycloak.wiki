@@ -1,0 +1,36 @@
+# Maintenance instructions for fork
+
+## Creating new release track
+
+Create new branch off from the base upstream tag
+
+```
+git checkout 24.0.4
+git checkout -b 24.0.4-nordix
+```
+
+Check the list of patches that will be still needed based on the list of patches that were in previous branch 
+
+```
+git log 22.0.5-nordix
+```
+
+Start to apply them from oldest to the newest
+
+```
+git cherry-pick 8971df69c719b64bf30006cbf5fd4d63cfbb4f79
+```
+
+Sort out merge conflicts by carefully comparing the changes in the new base branch and the old base branch vs the change being cherry-picked. Compile and try to run minimal tests to before completing each cherry-pick.
+
+Depending on Keycloak version, pick older JDK version
+
+```
+sdk use java 17.0.12-tem
+```
+
+```
+# ldap federation tests
+mvn clean install -DskipTests
+mvn install -f testsuite/integration-arquillian/pom.xml -Dtest=org.keycloak.testsuite.federation.ldap.** -Dkeycloak.logging.level=debug
+```
