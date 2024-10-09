@@ -51,3 +51,12 @@ Test in `org.keycloak.testsuite.federation.ldap.**` group has these re-producibl
 [ERROR] Tests run: 231, Failures: 2, Errors: 1, Skipped: 9
 [INFO]
 ```
+
+Create a release
+
+1. Go to https://github.com/Nordix/keycloak/releases and click "Draft a new release".
+2. Click "Choose a tag" and write a new tag, for example `26.0.0-nordix-1` and click "Create new tag" in the popup
+3. Choose target branch for the tag, for example "26.0.0-nordix"
+4. Click "Generate release notes" to get the change log link
+5. Use release notes from some earlier release as template
+6. Click "Publish release"
