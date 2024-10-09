@@ -33,4 +33,5 @@ sdk use java 17.0.12-tem
 # ldap federation tests
 mvn clean install -DskipTests
 mvn install -f testsuite/integration-arquillian/pom.xml -Dtest=org.keycloak.testsuite.federation.ldap.** -Dkeycloak.logging.level=debug
+mvn install -f testsuite/integration-arquillian/pom.xml -Dtest=org.keycloak.testsuite.admin.UserFederationLdapConnectionTest
 ```
