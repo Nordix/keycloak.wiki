@@ -52,7 +52,7 @@ Test in `org.keycloak.testsuite.federation.ldap.**` group has these re-producibl
 [INFO]
 ```
 
-Create a release
+## Create a release
 
 1. Go to https://github.com/Nordix/keycloak/releases and click "Draft a new release".
 2. Click "Choose a tag" and write a new tag, for example `26.0.0-nordix-1` and click "Create new tag" in the popup
