@@ -57,6 +57,7 @@ Test in `org.keycloak.testsuite.federation.ldap.**` group has these re-producibl
 1. Go to https://github.com/Nordix/keycloak/releases and click "Draft a new release".
 2. Click "Choose a tag" and write a new tag, for example `26.0.0-nordix-1` and click "Create new tag" in the popup
 3. Choose target branch for the tag, for example "26.0.0-nordix"
-4. Click "Generate release notes" to get the change log link
+4. Click "Generate release notes" to get the commit/change link
+Note that link like https://github.com/Nordix/keycloak/compare/26.0.0...26.0.0-nordix-1 will not work before tag `26.0.0-nordix-1` has been published
 5. Use release notes from some earlier release as template
 6. Click "Publish release"
