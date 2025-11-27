@@ -29,6 +29,8 @@ Depending on Keycloak version, pick older JDK version
 sdk use java 17.x.y-tem
 ```
 
+Run tests that cover some of the changes
+
 ```
 # ldap federation tests
 mvn clean install -DskipExamples -DskipTests
