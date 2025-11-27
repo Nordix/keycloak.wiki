@@ -33,10 +33,10 @@ Run tests that cover some of the changes
 
 ```
 # ldap federation tests
-mvn clean install -DskipExamples -DskipTests
-mvn test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.federation.ldap.**
-mvn test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.admin.UserFederationLdapConnectionTest
-mvn test -Dtest=org.keycloak.keystore.TestReloadingKeystore
+./mvnw clean install -DskipExamples -DskipTests
+./mvnw test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.federation.ldap.**
+./mvnw test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.admin.UserFederationLdapConnectionTest
+./mvnw test -Pauth-server-quarkus -Dtest=org.keycloak.keystore.TestReloadingKeystore
 ```
 
 
