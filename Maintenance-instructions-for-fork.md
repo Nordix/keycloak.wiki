@@ -32,11 +32,17 @@ sdk use java 17.x.y-tem
 Run tests that cover some of the changes
 
 ```
-# ldap federation tests
 ./mvnw clean install -DskipExamples -DskipTests
+
+# e2e test for LDAP federation and LDAP password policy
 ./mvnw test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.federation.ldap.**
-./mvnw test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.admin.UserFederationLdapConnectionTest
+./mvnw test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.federation.ldap.UserFederationLdapConnectionTest
+
+# unit test for reloading Keystore 
 ./mvnw test -Pauth-server-quarkus -Dtest=org.keycloak.keystore.TestReloadingKeystore
+
+# e2e test for Vault SPI support for client secrets
+./mvnw test -f tests/pom.xml -Dtest=ClientVaultTest
 ```
 
 
