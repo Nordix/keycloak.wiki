@@ -55,3 +55,60 @@ Run tests that cover some of the changes
 Note that link like https://github.com/Nordix/keycloak/compare/26.0.0...26.0.0-nordix-1 will not work before tag `26.0.0-nordix-1` has been published, and before the Nordix clone is synchronized with new upstream commits and tags
 5. Use release notes from some earlier release as template
 6. Click "Publish release"
+
+
+# Example commands for 26.5.0-nordix-1 release
+
+## Clone Nordix fork
+```
+git clone https://github.com/Nordix/keycloak.git
+cd keycloak
+```
+
+## Add upstream and fetch everything
+```
+git remote add upstream https://github.com/keycloak/keycloak.git
+git fetch upstream --tags
+git fetch origin --tags
+```
+
+## Find downstream-only commits from previous Nordix release
+```
+git checkout 26.2.12-nordix-1
+git log upstream/26.5.0..26.2.12-nordix-1 --oneline
+```
+
+## Create new Nordix branch from upstream 26.5.0
+```
+git checkout -b 26.5.0-nordix upstream/26.5.0
+```
+
+## Cherry-pick downstream commits (example)
+```
+git cherry-pick <commit-sha-1>
+git cherry-pick <commit-sha-2>
+git cherry-pick <commit-sha-3>
+```
+
+
+If conflicts occur at cherry-pick, you will have to fix the conflicts and continue the cherry-pick using:
+```
+git add <files>
+git cherry-pick --continue
+```
+
+In certain cases, cherry-picking the upstream rebased PRs may be more convenient than picking downstream commits from older releases.
+
+## Push branch and create release tag
+```
+git push origin 26.5.0-nordix
+git tag -a 26.5.0-nordix-1 -m "Nordix Keycloak 26.5.0 source release"
+git push origin 26.5.0-nordix-1
+```
+
+## Publish GitHub release
+```
+https://github.com/Nordix/keycloak/releases/new
+Tag: 26.5.0-nordix-1
+Target: 26.5.0-nordix
+```
