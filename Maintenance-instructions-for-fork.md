@@ -1,5 +1,9 @@
 # Maintenance instructions for fork
 
+This page describes the general maintenance and release process for the Nordix Keycloak fork.
+
+If you are performing a release and prefer exact, working example commands instead of placeholders, you can jump directly to [Example: Releasing 26.5.0-nordix-1](#example-releasing-2650-nordix-1-command-by-command)
+
 ## Creating new release track
 
 Create new branch off from the base upstream tag
