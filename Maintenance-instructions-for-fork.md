@@ -57,7 +57,15 @@ Note that link like https://github.com/Nordix/keycloak/compare/26.0.0...26.0.0-n
 6. Click "Publish release"
 
 
-# Example commands for 26.5.0-nordix-1 release
+# Example: Releasing 26.5.0-nordix-1 (command-by-command)
+
+This section provides a concrete, end-to-end example of releasing a Nordix Keycloak version based on an upstream Keycloak release.
+
+While the steps above describe the general process, this example exists because release engineers often need exact, copy-pasteable commands for a real release rather than theoretical placeholders.
+
+The commands below show how Keycloak 26.5.0 was taken as the upstream base and how Nordix-specific downstream commits were identified, cherry-picked, and released as 26.5.0-nordix-1, without modifying versions or producing build artifacts.
+
+This example can be used as a reference template for future Nordix Keycloak releases by replacing the version numbers and commit SHAs accordingly.
 
 ## Clone Nordix fork
 ```
