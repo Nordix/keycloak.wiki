@@ -1,8 +1,10 @@
 # AGENTS.md
 
-Purpose: provide deterministic instructions for AI agents automating Nordix fork maintenance and releases.
+Purpose: provide deterministic instructions for AI agents automating Nordix/keycloak release maintenance based on upstream keycloak/keycloak releases.
 
 Scope: this repository (`Nordix/keycloak`) only.
+
+Upstream repository: https://github.com/keycloak/keycloak
 
 Primary reference: https://github.com/Nordix/keycloak/wiki/Maintenance-instructions-for-fork
 
