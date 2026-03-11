@@ -122,11 +122,12 @@ For each SHA in `PICK_LIST`:
 git cherry-pick <sha>
 ```
 
-On conflict:
+On conflict, follow the full conflict resolution playbook in §13. Summary:
 
 ```bash
-# resolve files
+# resolve conflicting files manually, then:
 git add <resolved-files>
+git rm <files-to-remove>   # only when resolution requires deletion
 git cherry-pick --continue
 ```
 
