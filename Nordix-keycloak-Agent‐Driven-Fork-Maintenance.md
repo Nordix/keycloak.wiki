@@ -1,5 +1,3 @@
-# AGENTS.md
-
 Purpose: provide deterministic instructions for AI agents automating Nordix/keycloak release maintenance based on upstream keycloak/keycloak releases.
 
 Scope: this repository (`Nordix/keycloak`) only.
