@@ -108,6 +108,33 @@ git log --cherry-pick --right-only --no-merges --reverse --oneline "${PREV_UPSTR
 For every downstream candidate commit, evaluate if already present in new upstream base before picking.
 Use `git cherry -v <base> <source>` / `git log --cherry-pick` and linked upstream PRs for decision.
 
+#### Cherry-pick source strategy: same minor vs new major/minor
+
+Choose the cherry-pick source based on how far the new upstream base is from the previous Nordix base:
+
+**Same upstream minor line** (example: `26.2.13` → `26.2.14`):
+
+- Prefer cherry-picking directly from the previous Nordix release tag (e.g. `26.2.13-nordix-1`).
+- The code is close to the new upstream base, conflict resolutions from the previous release carry forward cleanly.
+
+**New upstream minor or major** (example: `26.2.14` → `26.5.0`):
+
+- Prefer cherry-picking directly from the upstream PR commits (linked in the carry list `Upstream PR URL` column) rather than from the previous Nordix downstream commits.
+- Reason: the upstream PR commits are rebased against a codebase much closer to the new upstream base, producing fewer conflicts and cleaner history than re-applying Nordix-specific backport commits that were themselves conflict-resolved against an older base.
+- Use the `Upstream PR URL` column in the carry list to find the upstream merge commit SHA, then pick that.
+- **Before using an upstream PR commit, verify it meets one of these two conditions:**
+  1. **Merged into `upstream/main`** — preferred; commit is reachable from main:
+     ```bash
+     git merge-base --is-ancestor <upstream-pr-sha> upstream/main && echo "merged" || echo "NOT merged"
+     ```
+  2. **Not yet merged, but cleanly rebased** — acceptable if the PR branch has no merge conflicts and is up to date with its base; inspect with:
+     ```bash
+     git log --oneline --merges <upstream-pr-sha>  # should show no merge commits
+     git show --stat <upstream-pr-sha>             # inspect the tip commit
+     ```
+- If the PR is not merged and is in a conflicted or unrebased state, **stop and ask the release manager** for confirmation on which commit to use before proceeding.
+- Fall back to the Nordix downstream SHA only if the upstream PR commit is not available, not cleanly merged or rebased, or produces worse conflicts.
+
 After evaluating, update the downstream carry list in this file:
 
 - Keep entries that are still missing from upstream base and must be carried forward.
@@ -115,6 +142,8 @@ After evaluating, update the downstream carry list in this file:
 - Keep the list ordered oldest -> newest for cherry-picking.
 
 ### E. Apply cherry-picks
+
+Use the SHA source determined in §D (upstream PR commit vs previous Nordix commit) for each entry.
 
 For each SHA in `PICK_LIST`:
 
@@ -274,7 +303,7 @@ Recommended columns:
 
 This can be kept in release notes draft, issue comment, or a release tracking document referenced by the release manager.
 
-### Current downstream carry list (from `26.2.13-nordix-1`)
+### Current downstream carry list (from `26.2.14-nordix-1`)
 
 Use this as the starting baggage list for the next release. Evaluate each row against the new upstream base and prune rows that are already upstream.
 
@@ -289,6 +318,7 @@ Use this as the starting baggage list for the next release. Evaluate each row ag
 | `c7f53b8469` | Filter invalid resources and scopes when processing entries from the cache | https://github.com/keycloak/keycloak/pull/43126 | evaluate, then pick if still missing |
 | `6c6e2b407d` | Check if requested user is enabled for impersonation in TE v1 | https://github.com/keycloak/keycloak/pull/45651 | evaluate, then pick if still missing |
 | `63afec2b5c` | Prevent NPE when evaluating policies and policy is deleted | https://github.com/keycloak/keycloak/pull/45563 | evaluate, then pick if still missing |
+| `01475b549d` | Backport keycloak#45427 unmanaged attributes to not allow writing when only admin can view policy is enabled | https://github.com/keycloak/keycloak/pull/45427 | evaluate, then pick if still missing |
 
 Maintenance rule for every new Nordix release:
 
