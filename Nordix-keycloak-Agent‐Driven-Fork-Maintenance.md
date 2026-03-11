@@ -216,6 +216,65 @@ Release notes compare link rule:
 - Target: `${NEW_NORDIX_BRANCH}`
 - Use generated release notes and include compare link context.
 
+Create a release notes file first (using §12 template as baseline):
+
+```bash
+cat > "release-notes-${NEW_NORDIX_TAG}.md" <<EOF
+This release is based on upstream [Keycloak ${UPSTREAM_VERSION}](https://github.com/keycloak/keycloak/releases/tag/${UPSTREAM_VERSION}).
+It is a patch release on top of upstream ${UPSTREAM_VERSION} with additional Nordix-specific enhancements and downstream fixes that are not included upstream.
+
+## What's Changed Compared to Upstream ${UPSTREAM_VERSION}
+
+* **Nordix-specific enhancements**
+   * <fill from final PICK_LIST; include CVE prefixes only when explicitly evidenced>
+
+**Full Changelog**: https://github.com/Nordix/keycloak/compare/${UPSTREAM_VERSION}...${NEW_NORDIX_TAG}
+
+##  Documentation
+
+### LDAP Client Certificate Authentication
+
+<retain/update content as applicable>
+
+### LDAP Password Policy
+
+<retain/update content as applicable>
+
+### Vault SPI Support for OIDC Client Secrets
+
+<retain/update content as applicable>
+EOF
+```
+
+Preferred automated path (when `gh` is authenticated):
+
+```bash
+gh auth status
+gh release create "${NEW_NORDIX_TAG}" \
+   --repo Nordix/keycloak \
+   --target "${NEW_NORDIX_BRANCH}" \
+   --title "${NEW_NORDIX_TAG}" \
+   --notes-file "release-notes-${NEW_NORDIX_TAG}.md"
+```
+
+If you want GitHub to generate notes automatically as a baseline, use:
+
+```bash
+gh release create "${NEW_NORDIX_TAG}" \
+   --repo Nordix/keycloak \
+   --target "${NEW_NORDIX_BRANCH}" \
+   --title "${NEW_NORDIX_TAG}" \
+   --generate-notes
+```
+
+Then refine/update the notes in place:
+
+```bash
+gh release edit "${NEW_NORDIX_TAG}" \
+   --repo Nordix/keycloak \
+   --notes-file "release-notes-${NEW_NORDIX_TAG}.md"
+```
+
 ## 5) Agent output contract
 
 At the end, the agent must provide:
@@ -277,6 +336,41 @@ git push origin "${NEW_NORDIX_BRANCH}"
 git tag -a "${NEW_NORDIX_TAG}" -m "Nordix Keycloak ${UPSTREAM_VERSION} source release"
 git push origin "${NEW_NORDIX_TAG}"
 
+# create release notes file (template in §12)
+cat > "release-notes-${NEW_NORDIX_TAG}.md" <<EOF
+This release is based on upstream [Keycloak ${UPSTREAM_VERSION}](https://github.com/keycloak/keycloak/releases/tag/${UPSTREAM_VERSION}).
+It is a patch release on top of upstream ${UPSTREAM_VERSION} with additional Nordix-specific enhancements and downstream fixes that are not included upstream.
+
+## What's Changed Compared to Upstream ${UPSTREAM_VERSION}
+
+* **Nordix-specific enhancements**
+   * <fill from final PICK_LIST; include CVE prefixes only when explicitly evidenced>
+
+**Full Changelog**: https://github.com/Nordix/keycloak/compare/${UPSTREAM_VERSION}...${NEW_NORDIX_TAG}
+
+##  Documentation
+
+### LDAP Client Certificate Authentication
+
+<retain/update content as applicable>
+
+### LDAP Password Policy
+
+<retain/update content as applicable>
+
+### Vault SPI Support for OIDC Client Secrets
+
+<retain/update content as applicable>
+EOF
+
+# publish release notes (requires gh auth)
+gh auth status
+gh release create "${NEW_NORDIX_TAG}" \
+   --repo Nordix/keycloak \
+   --target "${NEW_NORDIX_BRANCH}" \
+   --title "${NEW_NORDIX_TAG}" \
+   --notes-file "release-notes-${NEW_NORDIX_TAG}.md"
+
 ```
 
 ## 8) Escalation conditions (agent must stop and ask)
@@ -287,6 +381,7 @@ git push origin "${NEW_NORDIX_TAG}"
 - Test failures that may be unrelated to picked commits.
 - Release tag already exists or points to unexpected commit.
 - Upstream branch/tag naming mismatch (`upstream/${UPSTREAM_VERSION}` absent).
+- `gh auth status` fails or release creation/edit via `gh release` fails.
 
 ## 9) Upstream PR link matrix (maintain every release)
 
