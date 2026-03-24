@@ -40,7 +40,6 @@ Run tests that cover some of the changes
 
 # e2e test for LDAP federation and LDAP password policy
 ./mvnw test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.federation.ldap.**
-./mvnw test -Pauth-server-quarkus -pl testsuite/integration-arquillian/tests/base -Dkeycloak.logging.level=debug -Dtest=org.keycloak.testsuite.federation.ldap.UserFederationLdapConnectionTest
 
 # unit test for reloading Keystore 
 ./mvnw test -Pauth-server-quarkus -Dtest=org.keycloak.keystore.TestReloadingKeystore
